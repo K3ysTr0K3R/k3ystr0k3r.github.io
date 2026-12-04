@@ -1,0 +1,32 @@
+title: K3ysTr0K3R
+tagline: exploits // recon // write-ups
+description: Exploits, recon and write-ups by K3ysTr0K3R, ethical hacker.
+url: "https://k3ystr0k3r.github.io"
+baseurl: ""
+github_username: k3ystr0k3r
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+permalink: /blog/:year/:month/:day/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

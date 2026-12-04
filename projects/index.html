@@ -1,0 +1,57 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+<section class="page-head">
+  <div class="wrap">
+    <p class="cmd"><span class="g">$</span> ls ~/projects</p>
+    <h1>Projects</h1>
+    <p>Exploit PoCs and tools. Repos load live from my <a href="https://github.com/{{ site.github_username }}?tab=repositories" rel="noopener">GitHub</a>. Click one to open it.</p>
+  </div>
+</section>
+
+<section class="page-body">
+  <div class="wrap">
+    <div class="callout"><b>Heads up:</b> everything here is for education and authorized testing only. Only run it against systems you own or have written permission to test.</div>
+
+    {% if site.data.cves.size > 0 %}
+    <h2 class="sec-title" style="margin:32px 0 18px">exploit PoCs</h2>
+    <div class="table-wrap">
+      <table class="cve-table">
+        <thead><tr><th>CVE</th><th>Product</th><th>Type</th><th>Code</th></tr></thead>
+        <tbody>
+          {% for c in site.data.cves %}
+          <tr>
+            <td><a href="https://nvd.nist.gov/vuln/detail/{{ c.id }}" rel="noopener">{{ c.id }}</a></td>
+            <td>{{ c.product }}</td>
+            <td>{{ c.type }}</td>
+            <td><a href="{{ c.repo }}" rel="noopener">PoC →</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    <h2 class="sec-title" style="margin:44px 0 18px">all repositories</h2>
+    <div class="filters">
+      <input id="repo-q" type="search" placeholder="grep repos..." aria-label="Search repositories" autocomplete="off">
+      <select id="repo-sort" aria-label="Sort">
+        <option value="updated">sort: recently updated</option>
+        <option value="stars">sort: stars</option>
+        <option value="name">sort: name</option>
+      </select>
+      <select id="repo-lang" aria-label="Language"><option value="">all languages</option></select>
+      <label><input id="repo-forks" type="checkbox"> include forks</label>
+    </div>
+
+    <p id="repo-status" class="status">loading repositories<span class="cursor"></span></p>
+    <div id="repos" class="cards"></div>
+
+    <noscript>
+      <p class="status">JavaScript is needed to list repos here.
+      <a href="https://github.com/{{ site.github_username }}?tab=repositories" rel="noopener">Browse on GitHub →</a></p>
+    </noscript>
+  </div>
+</section>
