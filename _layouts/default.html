@@ -23,7 +23,8 @@
       <nav class="nav" aria-label="Main">
         <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>home</a>
         <a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog' %}class="active"{% endif %}>research</a>
-        <a href="{{ '/intel/' | relative_url }}" {% if page.url contains '/intel' %}class="active"{% endif %}>intel</a>
+        <a href="{{ '/intel/' | relative_url }}" {% if page.url == '/intel/' %}class="active"{% endif %}>intel</a>
+        <a href="{{ '/intel/exploits/' | relative_url }}" {% if page.url contains '/intel/exploits' %}class="active"{% endif %}>exploits</a>
         <a href="{{ '/tags/' | relative_url }}" {% if page.url contains '/tags' %}class="active"{% endif %}>tags</a>
         <a href="{{ '/projects/' | relative_url }}" {% if page.url contains '/projects' %}class="active"{% endif %}>projects</a>
         <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about' %}class="active"{% endif %}>about</a>
@@ -46,6 +47,7 @@
         <div class="foot-h">navigate</div>
         <a href="{{ '/blog/' | relative_url }}">research</a>
         <a href="{{ '/intel/' | relative_url }}">intel</a>
+        <a href="{{ '/intel/exploits/' | relative_url }}">exploits</a>
         <a href="{{ '/tags/' | relative_url }}">tags</a>
         <a href="{{ '/projects/' | relative_url }}">projects</a>
         <a href="{{ '/about/' | relative_url }}">about</a>
