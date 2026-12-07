@@ -444,3 +444,283 @@ a.card:hover h3 { color: var(--green); }
 }
 .cve-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .intel-note { margin-top: 36px; }
+
+/* ============================================================
+   Theme upgrade — atmosphere + motion (terminal green)
+   ============================================================ */
+
+:root {
+  --bg-deep: #000000;
+  --glow: rgba(0, 255, 65, .14);
+  --glow-strong: rgba(0, 255, 65, .28);
+  --panel-glass: rgba(7, 12, 7, .78);
+  --card-glass: rgba(8, 12, 8, .72);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Layered animated backdrop */
+body {
+  background-color: var(--bg-deep);
+  background-image: none;
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 12% -10%, rgba(0, 255, 65, .16), transparent 55%),
+    radial-gradient(700px 480px at 88% 8%, rgba(0, 180, 60, .10), transparent 50%),
+    radial-gradient(600px 400px at 70% 95%, rgba(0, 255, 65, .07), transparent 55%),
+    linear-gradient(180deg, #000 0%, #020502 40%, #000 100%);
+  animation: aurora-shift 18s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 255, 65, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, .045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: 0 0;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 75%);
+  animation: grid-drift 28s linear infinite;
+  opacity: .85;
+}
+
+@keyframes aurora-shift {
+  0% {
+    filter: hue-rotate(0deg) brightness(1);
+    transform: scale(1);
+  }
+  50% {
+    filter: hue-rotate(8deg) brightness(1.08);
+    transform: scale(1.03);
+  }
+  100% {
+    filter: hue-rotate(-6deg) brightness(1.02);
+    transform: scale(1.015) translateY(-1%);
+  }
+}
+
+@keyframes grid-drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 48px 48px; }
+}
+
+/* Soft scanline (very light) */
+.bg-scan {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(0, 0, 0, .12) 3px
+  );
+  opacity: .25;
+  mix-blend-mode: multiply;
+}
+
+/* Floating orb layer (JS-free, pure CSS nodes injected in layout) */
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-orbs span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: .35;
+  background: radial-gradient(circle, rgba(0, 255, 65, .55) 0%, transparent 70%);
+  animation: orb-float 14s var(--ease-out) infinite alternate;
+}
+.bg-orbs span:nth-child(1) {
+  width: 280px; height: 280px;
+  top: 12%; left: -4%;
+  animation-duration: 16s;
+}
+.bg-orbs span:nth-child(2) {
+  width: 360px; height: 360px;
+  top: 55%; right: -8%;
+  animation-duration: 22s;
+  animation-delay: -4s;
+  opacity: .22;
+}
+.bg-orbs span:nth-child(3) {
+  width: 200px; height: 200px;
+  bottom: 8%; left: 40%;
+  animation-duration: 18s;
+  animation-delay: -8s;
+  opacity: .2;
+}
+
+@keyframes orb-float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(24px, -30px) scale(1.12); }
+}
+
+/* Glass panels / cards */
+.panel {
+  background: var(--panel-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(0, 179, 44, .55);
+  box-shadow:
+    0 0 0 1px rgba(0, 255, 65, .04),
+    0 0 40px rgba(0, 255, 65, .08);
+}
+
+.card {
+  background: var(--card-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(28, 40, 28, .95);
+  transition:
+    border-color .2s var(--ease-out),
+    transform .25s var(--ease-out),
+    box-shadow .25s var(--ease-out),
+    background .2s ease;
+}
+a.card:hover {
+  border-color: var(--green);
+  transform: translateY(-5px);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, .45),
+    0 0 28px rgba(0, 255, 65, .18);
+  background: rgba(10, 18, 10, .88);
+}
+
+/* Top bar — stronger glass */
+.top {
+  background: rgba(0, 0, 0, .72);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom-color: rgba(0, 179, 44, .55);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .35);
+}
+
+.nav a {
+  border-radius: 2px;
+  transition: color .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.nav a:hover {
+  box-shadow: 0 0 16px rgba(0, 255, 65, .15);
+}
+.nav a.active {
+  box-shadow: 0 0 20px rgba(0, 255, 65, .35);
+}
+
+/* Buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease, transform .15s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 28px rgba(0, 255, 65, .4);
+}
+.btn.solid {
+  box-shadow: 0 0 18px rgba(0, 255, 65, .25);
+}
+.btn.solid:hover {
+  box-shadow: 0 0 26px rgba(0, 255, 65, .2);
+}
+
+/* Hero polish */
+.banner {
+  text-shadow:
+    0 0 12px rgba(0, 255, 65, .45),
+    0 0 40px rgba(0, 255, 65, .2);
+  animation: banner-pulse 4.5s ease-in-out infinite;
+}
+@keyframes banner-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.12); }
+}
+
+.logo .us {
+  text-shadow: 0 0 10px var(--green);
+}
+
+/* Progress bar glow */
+.progress {
+  box-shadow: 0 0 12px var(--green), 0 0 24px rgba(0, 255, 65, .4);
+}
+
+/* Footer */
+.foot {
+  background: rgba(0, 0, 0, .72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Intel / CVE cards on atmosphere */
+.cve-card {
+  background: var(--card-glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.cve-card:hover {
+  box-shadow: 0 0 28px rgba(0, 255, 65, .12);
+}
+
+.intel-stat {
+  background: var(--card-glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(28, 40, 28, .95);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.intel-stat:hover {
+  border-color: var(--green-dim);
+  box-shadow: 0 0 20px rgba(0, 255, 65, .1);
+}
+
+/* Selection / chips */
+.chip:hover, .chip.on {
+  box-shadow: 0 0 14px rgba(0, 255, 65, .3);
+}
+
+/* Smooth page content entrance */
+main {
+  animation: page-in .55s var(--ease-out) both;
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Reduced motion — hard stop all decorative motion */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .bg-orbs span,
+  .banner,
+  main,
+  .reveal {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  body::after { opacity: .5; }
+  .bg-orbs { display: none; }
+  .bg-scan { display: none; }
+  a.card:hover, .btn:hover { transform: none; }
+}
