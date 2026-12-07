@@ -249,3 +249,85 @@ a.card:hover h3 { color: var(--green); }
   .cursor, .logo .us { animation: none; }
   .card, .btn { transition: none; }
 }
+
+/* ---------- upgrade polish ---------- */
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.btn:focus-visible, .chip:focus-visible, .nav a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+.more-research {
+  margin-top: 48px;
+  padding-top: 8px;
+}
+.more-research .sec-title {
+  margin-bottom: 8px;
+}
+.more-note {
+  margin: 0 0 20px;
+  font-size: .9rem;
+}
+.more-research .cards {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.tags-index .name {
+  color: var(--green);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.tags-index .name::before {
+  content: none;
+}
+
+.post-head .tags .pill {
+  text-decoration: none;
+  color: var(--green);
+}
+.post-head .tags a.pill:hover {
+  background: var(--green);
+  color: #000;
+  text-decoration: none;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin: 36px 0 8px;
+}
+.pagination a, .pagination span {
+  border: 1px solid var(--green-dim);
+  color: var(--green);
+  padding: 6px 14px;
+  font-size: .9rem;
+}
+.pagination a:hover {
+  background: var(--green);
+  color: #000;
+  text-decoration: none;
+}
+.pagination .current {
+  background: var(--green);
+  color: #000;
+  border-color: var(--green);
+}

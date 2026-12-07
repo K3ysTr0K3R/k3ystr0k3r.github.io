@@ -4,6 +4,10 @@ description: Exploits, recon and write-ups by K3ysTr0K3R, ethical hacker.
 url: "https://k3ystr0k3r.github.io"
 baseurl: ""
 github_username: k3ystr0k3r
+lang: en
+
+twitter:
+  card: summary_large_image
 
 markdown: kramdown
 highlighter: rouge
@@ -13,10 +17,14 @@ kramdown:
 
 permalink: /blog/:year/:month/:day/:title/
 
+paginate: 8
+paginate_path: "/blog/page:num/"
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-paginate
 
 defaults:
   - scope:
@@ -31,3 +39,4 @@ exclude:
   - Gemfile.lock
   - vendor
   - node_modules
+  - post-template.md

@@ -60,7 +60,7 @@
     return a;
   }
 
-  /* ---------- blog filter ---------- */
+  /* ---------- blog filter (supports ?tag= deep links) ---------- */
   function initBlog() {
     var list = document.getElementById("postlist");
     if (!list) return;
@@ -69,24 +69,44 @@
     var items = Array.prototype.slice.call(list.children);
     var empty = document.getElementById("post-empty");
     var active = "";
+
+    // Read ?tag= from URL on load
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var fromUrl = (params.get("tag") || "").toLowerCase().trim();
+      if (fromUrl) active = fromUrl;
+    } catch (e) {}
+
     function apply() {
-      var term = (q.value || "").toLowerCase().trim(), shown = 0;
+      var term = (q && q.value || "").toLowerCase().trim(), shown = 0;
       items.forEach(function (li) {
-        var okTag = !active || (" " + li.dataset.tags + " ").indexOf(" " + active + " ") > -1;
-        var okQ = !term || li.dataset.text.indexOf(term) > -1;
+        var okTag = !active || (" " + (li.dataset.tags || "") + " ").indexOf(" " + active + " ") > -1;
+        var okQ = !term || (li.dataset.text || "").indexOf(term) > -1;
         li.hidden = !(okTag && okQ);
         if (!li.hidden) shown++;
       });
       if (empty) empty.hidden = shown > 0;
+      chips.forEach(function (x) { x.classList.toggle("on", x.dataset.tag === active); });
     }
-    q.addEventListener("input", apply);
+
+    function setTag(tag) {
+      active = tag || "";
+      try {
+        var url = new URL(window.location.href);
+        if (active) url.searchParams.set("tag", active);
+        else url.searchParams.delete("tag");
+        window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+      } catch (e) {}
+      apply();
+    }
+
+    if (q) q.addEventListener("input", apply);
     chips.forEach(function (c) {
       c.addEventListener("click", function () {
-        active = active === c.dataset.tag ? "" : c.dataset.tag;
-        chips.forEach(function (x) { x.classList.toggle("on", x.dataset.tag === active); });
-        apply();
+        setTag(active === c.dataset.tag ? "" : c.dataset.tag);
       });
     });
+    apply();
   }
 
   /* ---------- full repo browser ---------- */
@@ -199,7 +219,30 @@
     upd();
   }
 
+  /* ---------- reveal-on-scroll for cards ---------- */
+  function initReveal() {
+    var nodes = document.querySelectorAll(".reveal");
+    if (!nodes.length) return;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      nodes.forEach(function (n) { n.classList.add("in"); });
+      return;
+    }
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach(function (n) { n.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.08 });
+    nodes.forEach(function (n) { io.observe(n); });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    initBlog(); initRepos(); initFeatured(); initStats(); initTyping(); initProgress();
+    initBlog(); initRepos(); initFeatured(); initStats(); initTyping(); initProgress(); initReveal();
   });
 })();

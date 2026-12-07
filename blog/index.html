@@ -7,7 +7,7 @@ permalink: /blog/
   <div class="wrap">
     <p class="cmd"><span class="g">$</span> ls -lt ~/research</p>
     <h1>Research</h1>
-    <p>Vulnerability research, write-ups and notes. Subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>
+    <p>Vulnerability research, write-ups and notes. Subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a>. Browse by <a href="{{ '/tags/' | relative_url }}">tag</a>.</p>
   </div>
 </section>
 
@@ -20,7 +20,7 @@ permalink: /blog/
 
     <div class="cards" id="postlist">
       {% for post in site.posts %}
-      <a class="card" href="{{ post.url | relative_url }}"
+      <a class="card reveal" href="{{ post.url | relative_url }}"
          data-tags="{{ post.tags | join: ' ' | downcase }}"
          data-text="{{ post.title | append: ' ' | append: post.excerpt | strip_html | strip_newlines | downcase | escape }}">
         <span class="date">{{ post.date | date: "%B %-d, %Y" }}</span>

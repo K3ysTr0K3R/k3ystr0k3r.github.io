@@ -22,6 +22,28 @@ I'm **K3ysTr0K3R**, a cybersecurity enthusiast and ethical hacker. I build explo
 - **Exploit development:** PoCs that prove the bug is real.
 - **Reconnaissance:** mapping the target before touching anything.
 
+## toolkit
+
+Tools that show up across the write-ups:
+
+<span class="pill">Nmap</span>
+<span class="pill">WhatWeb</span>
+<span class="pill">Nikto</span>
+<span class="pill">Metasploit</span>
+<span class="pill">Nuclei</span>
+<span class="pill">Burp Suite</span>
+<span class="pill">httpx</span>
+<span class="pill">Python</span>
+<span class="pill">Bash</span>
+<span class="pill">curl</span>
+
+## selected research
+
+{% assign recent = site.posts | slice: 0, 3 %}
+{% for post in recent %}
+- [{{ post.title }}]({{ post.url | relative_url }}) — {{ post.date | date: "%b %Y" }}
+{% endfor %}
+
 ## how I write
 
 Short and to the point. Every write-up gets the same shape: what the bug is, what it affects, how to reproduce it, how to fix it. No fluff.
