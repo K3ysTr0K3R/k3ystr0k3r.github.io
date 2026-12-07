@@ -1,0 +1,44 @@
+---
+layout: default
+---
+<article class="wrap narrow post">
+  <p class="cmd"><span class="g">$</span> cat {{ page.path | split: '/' | last }}</p>
+
+  <header class="post-head">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span class="sep">/</span> {{ content | number_of_words | divided_by: 200 | plus: 1 }} min read
+    </p>
+    {% if page.tags.size > 0 %}
+    <p class="tags">{% for tag in page.tags %}<a class="pill" href="{{ '/blog/' | relative_url }}?tag={{ tag | downcase | uri_escape }}">{{ tag }}</a>{% endfor %}</p>
+    {% endif %}
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <hr class="rule">
+  <div class="post-nav">
+    <a href="{{ '/blog/' | relative_url }}">&larr; cd ../research</a>
+    <a href="#main">top ↑</a>
+  </div>
+
+  {% if site.related_posts.size > 0 %}
+  <section class="more-research">
+    <h2 class="sec-title">more research</h2>
+    <p class="dim more-note">Recent posts (not topic-matched).</p>
+    <div class="cards">
+      {% for post in site.related_posts limit:3 %}
+      <a class="card reveal" href="{{ post.url | relative_url }}">
+        <span class="date">{{ post.date | date: "%Y-%m-%d" }}</span>
+        <h3>{{ post.title }}</h3>
+        <p class="ex">{{ post.excerpt | strip_html | strip_newlines | truncate: 120 }}</p>
+        <span class="go">read</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</article>

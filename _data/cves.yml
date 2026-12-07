@@ -1,0 +1,30 @@
+# Exploit PoCs shown as a table on /projects/.
+# Add a new entry at the top whenever you publish one.
+# id      : CVE identifier
+# product : affected product / version
+# type    : short vuln label
+# repo    : link to your repo
+- id: CVE-2021-42013
+  product: Apache 2.4.49 / 2.4.50
+  type: Remote code execution
+  repo: https://github.com/K3ysTr0K3R/CVE-2021-42013-EXPLOIT
+- id: CVE-2021-4191
+  product: GitLab
+  type: User enumeration
+  repo: https://github.com/K3ysTr0K3R/CVE-2021-4191-EXPLOIT
+- id: CVE-2019-15107
+  product: Webmin
+  type: Remote code execution
+  repo: https://github.com/K3ysTr0K3R/CVE-2019-15107-EXPLOIT
+- id: CVE-2018-9995
+  product: DVR devices
+  type: Authentication bypass
+  repo: https://github.com/K3ysTr0K3R/CVE-2018-9995-EXPLOIT
+- id: CVE-2017-8225
+  product: GoAhead
+  type: System.ini disclosure
+  repo: https://github.com/K3ysTr0K3R/CVE-2017-8225-EXPLOIT
+- id: CVE-2017-5487
+  product: WordPress
+  type: User enumeration
+  repo: https://github.com/K3ysTr0K3R/CVE-2017-5487-EXPLOIT

@@ -1,0 +1,64 @@
+---
+layout: default
+title: CVE Intelligence
+permalink: /intel/
+---
+<section class="page-head">
+  <div class="wrap">
+    <p class="cmd"><span class="g">$</span> tail -f /var/log/cve/intel.log</p>
+    <h1>CVE Intelligence</h1>
+    <p>Live vulnerability feed — recent disclosures and CISA Known Exploited Vulnerabilities. Client-side only; data is pulled from public feeds when your browser can reach them.</p>
+  </div>
+</section>
+
+<section class="page-body intel-page">
+  <div class="wrap">
+    <div class="intel-stats" id="intel-stats" aria-live="polite">
+      <div class="intel-stat">
+        <div class="intel-stat-n" id="stat-total">—</div>
+        <div class="intel-stat-l">CVEs loaded</div>
+      </div>
+      <div class="intel-stat">
+        <div class="intel-stat-n crit" id="stat-critical">—</div>
+        <div class="intel-stat-l">Critical / high</div>
+      </div>
+      <div class="intel-stat">
+        <div class="intel-stat-n" id="stat-kev">—</div>
+        <div class="intel-stat-l">In CISA KEV</div>
+      </div>
+      <div class="intel-stat">
+        <div class="intel-stat-n" id="stat-updated">—</div>
+        <div class="intel-stat-l">Feed status</div>
+      </div>
+    </div>
+
+    <div class="filters intel-filters">
+      <input id="cve-q" type="search" placeholder="grep CVE, product, vendor…" aria-label="Search CVEs" autocomplete="off">
+      <select id="cve-sev" aria-label="Severity">
+        <option value="">all severities</option>
+        <option value="CRITICAL">critical</option>
+        <option value="HIGH">high</option>
+        <option value="MEDIUM">medium</option>
+        <option value="LOW">low</option>
+        <option value="UNKNOWN">unknown</option>
+      </select>
+      <select id="cve-src" aria-label="Source">
+        <option value="">all sources</option>
+        <option value="kev">CISA KEV only</option>
+        <option value="recent">recent disclosures</option>
+      </select>
+      <label class="chip-like"><input id="cve-kev-only" type="checkbox"> KEV only</label>
+      <button class="chip" type="button" id="cve-refresh">refresh feeds</button>
+    </div>
+
+    <p id="cve-status" class="status">loading feeds<span class="cursor"></span></p>
+    <div id="cve-list" class="cve-feed" role="list"></div>
+    <p id="cve-empty" class="empty" hidden>no matches for current filters.</p>
+
+    <div class="callout intel-note">
+      <b>How this works:</b> the page requests public JSON feeds from your browser (CISA Known Exploited Vulnerabilities and, when available, a recent-CVE source). Nothing is stored on this site’s server. If a feed is blocked by CORS or offline, the status line will say so — you can still filter whatever loaded. For education and defensive tracking only.
+    </div>
+  </div>
+</section>
+
+<script src="{{ '/assets/js/cve-intel.js' | relative_url }}" defer></script>

@@ -1,0 +1,33 @@
+---
+layout: default
+title: Tags
+permalink: /tags/
+---
+<section class="page-head">
+  <div class="wrap">
+    <p class="cmd"><span class="g">$</span> cat /proc/tags</p>
+    <h1>Tags</h1>
+    <p>Every tag used across the research posts. Click one to open a filtered view of the research page.</p>
+  </div>
+</section>
+
+<section class="page-body">
+  <div class="wrap">
+    {% assign sorted = site.tags | sort %}
+    {% if sorted.size == 0 %}
+    <div class="empty">no tags yet.</div>
+    {% else %}
+    <div class="cards tags-index">
+      {% for t in sorted %}
+      {% assign name = t[0] %}
+      {% assign posts = t[1] %}
+      <a class="card" href="{{ '/blog/' | relative_url }}?tag={{ name | downcase | uri_escape }}">
+        <span class="name">#{{ name }}</span>
+        <p class="ex">{{ posts.size }} post{% if posts.size != 1 %}s{% endif %}</p>
+        <span class="go">view posts</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>

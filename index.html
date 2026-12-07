@@ -1,0 +1,100 @@
+---
+layout: default
+title: Home
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">exploits // recon // write-ups</p>
+<pre class="banner" aria-label="K3ysTr0K3R">
+ _  _______          _____      ___  _  _______ ____
+| |/ /___ / _   _ __|_   _| __ / _ \| |/ /___ /|  _ \
+| ' /  |_ \| | | / __|| || '__| | | | ' /  |_ \| |_) |
+| . \ ___) | |_| \__ \| || |  | |_| | . \ ___) |  _ <
+|_|\_\____/ \__, |___/|_||_|   \___/|_|\_\____/|_| \_\
+            |___/
+</pre>
+      <p class="tagline"><span class="g">$</span> <span data-type data-delay="300">Exploits and write-ups. For research, of course.</span><span class="cursor"></span></p>
+      <p class="lede">Cybersecurity enthusiast and ethical hacker. I build exploits for vulns, break down how they work, and post it all here so you can learn from it too. Let's connect.</p>
+      <div class="cta">
+        <a class="btn solid" href="{{ '/blog/' | relative_url }}">read the research</a>
+        <a class="btn" href="{{ '/projects/' | relative_url }}">browse projects</a>
+      </div>
+    </div>
+
+    <aside class="panel" aria-label="Profile summary">
+      <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span>{{ site.github_username }}@sec:~$ sysinfo</div>
+      <div class="panel-body">
+        <dl class="kv">
+          <dt>user</dt><dd>K3ysTr0K3R</dd>
+          <dt>role</dt><dd>ethical hacker</dd>
+          <dt>focus</dt><dd>exploit dev, recon</dd>
+          <dt>posts</dt><dd>{{ site.posts.size }}</dd>
+          <dt>repos</dt><dd><span data-stat="public_repos">…</span></dd>
+          <dt>followers</dt><dd><span data-stat="followers">…</span></dd>
+          <dt>github</dt><dd><a href="https://github.com/{{ site.github_username }}" rel="noopener">/{{ site.github_username }}</a></dd>
+          <dt>status</dt><dd class="ok">online</dd>
+        </dl>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+
+<section class="section" style="padding-bottom:0;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="callout">
+      <b>CVE Intelligence</b> — live Known Exploited + recent disclosure feed.
+      <a href="{{ '/intel/' | relative_url }}">open dashboard →</a>
+    </div>
+  </div>
+</section>
+
+    <div class="sec-head">
+      <h2 class="sec-title">latest research</h2>
+      <a class="sec-link" href="{{ '/blog/' | relative_url }}">view all →</a>
+    </div>
+    {% if site.posts.size > 0 %}
+    <div class="cards">
+      {% for post in site.posts limit:3 %}
+      <a class="card reveal" href="{{ post.url | relative_url }}">
+        <span class="date">{{ post.date | date: "%Y-%m-%d" }}</span>
+        <h3>{{ post.title }}</h3>
+        <p class="ex">{{ post.excerpt | strip_html | strip_newlines | truncate: 150 }}</p>
+        {% if post.tags.size > 0 %}<div class="tags">{% for tag in post.tags %}<span class="pill">{{ tag }}</span>{% endfor %}</div>{% endif %}
+        <span class="go">read</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">no posts yet. check back soon.</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">featured projects</h2>
+      <a class="sec-link" href="{{ '/projects/' | relative_url }}">all repositories →</a>
+    </div>
+    <div id="featured" class="cards"></div>
+    <p id="featured-status" class="status">loading repositories<span class="cursor"></span></p>
+    <noscript><p class="status"><a href="https://github.com/{{ site.github_username }}?tab=repositories" rel="noopener">Browse on GitHub →</a></p></noscript>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="sec-title">what I'm into</h2></div>
+    <div class="focus">
+      <div class="card"><span class="ic">&gt;_</span><h3>cybersecurity</h3><p class="ex">Finding the weak spots before someone else does.</p></div>
+      <div class="card"><span class="ic">{ }</span><h3>programming</h3><p class="ex">Code that solves real problems. Mostly Python.</p></div>
+      <div class="card"><span class="ic">[?]</span><h3>vulnerability analysis</h3><p class="ex">Figuring out how a bug works, then how to fix it.</p></div>
+      <div class="card"><span class="ic">#!</span><h3>exploit development</h3><p class="ex">PoCs that prove the bug is real.</p></div>
+      <div class="card"><span class="ic">[+]</span><h3>reconnaissance</h3><p class="ex">Mapping the target before touching anything.</p></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+.adm { padding-top: 48px; padding-bottom: 80px; }
+.adm > section { max-width: 940px; }
+.adm-h { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 0 0 12px; line-height: 1.2; }
+.adm-h::before { content: "> "; color: var(--green); }
+.adm-h2 { font-size: 1.2rem; margin: 40px 0 12px; color: var(--green); }
+.adm-h2::before { content: "## "; color: var(--green-dim); }
+.adm-box { max-width: 560px; margin: 24px 0 0; }
+.adm-label { display: block; color: var(--green-dim); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; margin: 14px 0 6px; }
+.adm input[type=text], .adm input[type=password], .adm input[type=date], .adm textarea {
+  width: 100%; background: #000; color: var(--fg); border: 1px solid var(--green-dim);
+  font: inherit; font-size: .95rem; padding: 10px 14px; border-radius: 0;
+}
+.adm input:focus, .adm textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 14px rgba(0, 255, 65, .3); }
+.adm textarea { min-height: 440px; resize: vertical; line-height: 1.6; tab-size: 2; }
+.adm-check { display: flex; gap: 10px; align-items: flex-start; color: var(--dim); font-size: .88rem; margin: 14px 0; }
+.adm-check input { margin-top: 5px; }
+.adm-msg { min-height: 1.6em; margin: 10px 0; font-size: .92rem; color: var(--dim); }
+.adm-msg.err { color: #ff5f56; }
+.adm-msg.ok { color: var(--green); }
+.adm-steps { padding-left: 2.4ch; color: #cfcfcf; }
+.adm-steps li { margin: .5em 0; }
+.adm-steps li::marker { color: var(--green); }
+.adm-steps code { background: #111; color: var(--green); padding: 1px 7px; border: 1px solid var(--line); }
+.adm-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.adm-col { min-width: 170px; }
+.adm-col.grow, .grow { flex: 1 1 280px; }
+.adm-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 20px 0 10px; }
+.adm-file { display: inline-block; }
+.adm-preview { border: 1px solid var(--green-dim); background: #050505; padding: 20px 24px; min-height: 440px; }
+.adm-note { font-size: .85rem; margin-top: 18px; }
+.btn[disabled] { opacity: .5; cursor: wait; }
+.row-actions { display: flex; gap: 8px; justify-content: flex-end; }
+#who { margin-right: 10px; font-size: .88rem; }
+#logout { margin: 0; }

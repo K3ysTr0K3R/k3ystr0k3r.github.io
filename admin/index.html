@@ -1,0 +1,109 @@
+---
+layout: null
+permalink: /admin/
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>admin</title>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/admin.css' | relative_url }}">
+  <script src="{{ '/assets/js/admin.js' | relative_url }}" defer></script>
+</head>
+<body data-owner="{{ site.github_username }}" data-repo="{{ site.github_username }}.github.io" data-base="{{ site.baseurl }}">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="{{ '/' | relative_url }}"><span class="g">&gt;</span> K3ysTr0K3R<span class="us">_</span></a>
+    <nav class="nav" aria-label="Admin">
+      <span class="dim" id="who"></span>
+      <button class="chip" type="button" id="logout" hidden>log out</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap adm">
+
+  <section id="login">
+    <p class="cmd"><span class="g">$</span> sudo -i</p>
+    <h1 class="adm-h">Admin login</h1>
+    <p class="dim">Only the owner of this repo can publish. Log in with a GitHub access token. GitHub is the lock, so nobody else can post, even though this page is public.</p>
+
+    <div class="panel adm-box">
+      <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span>auth</div>
+      <div class="panel-body">
+        <label class="adm-label" for="token">GitHub access token</label>
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+        <label class="adm-check"><input id="remember" type="checkbox"> remember on this device (leave off on shared computers)</label>
+        <p class="adm-msg" id="login-msg" role="alert"></p>
+        <button class="btn solid" type="button" id="login-btn">log in</button>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="app" hidden>
+
+    <div id="view-list">
+      <div class="sec-head">
+        <h1 class="adm-h">Posts</h1>
+        <button class="btn solid" type="button" id="new-post">+ new post</button>
+      </div>
+      <p class="adm-msg" id="list-msg" role="status"></p>
+      <div class="table-wrap">
+        <table class="cve-table" id="post-table" hidden>
+          <thead><tr><th>Date</th><th>Post</th><th></th></tr></thead>
+          <tbody id="post-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="view-edit" hidden>
+      <div class="sec-head">
+        <h1 class="adm-h" id="edit-heading">New post</h1>
+        <button class="chip" type="button" id="back">← all posts</button>
+      </div>
+
+      <div class="adm-row">
+        <div class="adm-col grow">
+          <label class="adm-label" for="f-title">Title</label>
+          <input id="f-title" type="text" autocomplete="off" placeholder="CVE-XXXX-XXXXX: Product - short vuln label">
+        </div>
+        <div class="adm-col">
+          <label class="adm-label" for="f-date">Date (UTC)</label>
+          <input id="f-date" type="date">
+        </div>
+      </div>
+      <label class="adm-label" for="f-tags">Tags (comma separated)</label>
+      <input id="f-tags" type="text" autocomplete="off" placeholder="cve, web, writeup">
+
+      <div class="adm-tabs">
+        <button class="chip on" type="button" id="tab-write">write</button>
+        <button class="chip" type="button" id="tab-preview">preview</button>
+        <span class="grow"></span>
+        <button class="chip" type="button" id="insert-template">insert write-up template</button>
+        <label class="chip adm-file" for="f-image">upload image</label>
+        <input id="f-image" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+      </div>
+
+      <textarea id="f-body" spellcheck="true" placeholder="Write in Markdown. Fenced code blocks, tables and images all work."></textarea>
+      <div id="preview" class="prose adm-preview" hidden></div>
+
+      <p class="adm-msg" id="edit-msg" role="status"></p>
+      <div class="cta">
+        <button class="btn solid" type="button" id="publish">publish</button>
+        <button class="btn" type="button" id="delete" hidden>delete post</button>
+      </div>
+      <p class="dim adm-note">Publishing commits straight to the live site. The page rebuilds in about a minute. Drafts for new posts are kept in this browser only until you publish.</p>
+    </div>
+
+  </section>
+</main>
+
+</body>
+</html>
