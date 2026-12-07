@@ -56,7 +56,7 @@ permalink: /intel/
     <p id="cve-empty" class="empty" hidden>no matches for current filters.</p>
 
     <div class="callout intel-note">
-      <b>How this works:</b> the page requests public JSON feeds from your browser (CISA Known Exploited Vulnerabilities and, when available, a recent-CVE source). Nothing is stored on this site’s server. If a feed is blocked by CORS or offline, the status line will say so — you can still filter whatever loaded. For education and defensive tracking only.
+      <b>How this works:</b> data is loaded from same-origin files under <code>/assets/data/</code> (CISA KEV catalog + recent NVD window), so it works on GitHub Pages without CORS issues. Rebuild/redeploy those JSON files periodically to refresh. Live public APIs are only used as a fallback. For education and defensive tracking only.
     </div>
   </div>
 </section>
