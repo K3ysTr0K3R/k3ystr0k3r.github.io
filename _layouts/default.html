@@ -30,6 +30,7 @@
         <a href="{{ '/tags/' | relative_url }}" {% if page.url contains '/tags' %}class="active"{% endif %}>tags</a>
         <a href="{{ '/projects/' | relative_url }}" {% if page.url contains '/projects' %}class="active"{% endif %}>projects</a>
         <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about' %}class="active"{% endif %}>about</a>
+        <button class="chip theme-toggle" type="button" id="theme-toggle" aria-pressed="false" title="Toggle glow intensity">glow: full</button>
         <a class="btn-sm" href="https://github.com/{{ site.github_username }}" rel="noopener">github ↗</a>
       </nav>
     </div>
