@@ -25,12 +25,18 @@ layout: default
     <a href="#main">top ↑</a>
   </div>
 
-  {% if site.related_posts.size > 0 %}
+  {% assign related = site.posts | where_exp: "p", "p.id != page.id" %}
+  {% if page.tags.size > 0 %}
+    {% assign tag0 = page.tags[0] %}
+    {% assign tagged = site.posts | where_exp: "p", "p.id != page.id" | where_exp: "p", "p.tags contains tag0" %}
+    {% if tagged.size > 0 %}{% assign related = tagged %}{% endif %}
+  {% endif %}
+  {% if related.size > 0 %}
   <section class="more-research">
     <h2 class="sec-title">more research</h2>
-    <p class="dim more-note">Recent posts (not topic-matched).</p>
+    <p class="dim more-note">{% if page.tags.size > 0 %}Related by tag · {% endif %}recent write-ups</p>
     <div class="cards">
-      {% for post in site.related_posts limit:3 %}
+      {% for post in related limit:3 %}
       <a class="card reveal" href="{{ post.url | relative_url }}">
         <span class="date">{{ post.date | date: "%Y-%m-%d" }}</span>
         <h3>{{ post.title }}</h3>

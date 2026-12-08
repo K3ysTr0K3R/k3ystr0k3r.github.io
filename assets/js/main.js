@@ -242,7 +242,127 @@
     nodes.forEach(function (n) { io.observe(n); });
   }
 
+  /* ---------- copy buttons on code blocks ---------- */
+  function initCopyCode() {
+    var blocks = document.querySelectorAll(".prose pre");
+    if (!blocks.length) return;
+    blocks.forEach(function (pre) {
+      if (pre.parentElement && pre.parentElement.classList.contains("code-wrap")) return;
+      var wrap = el("div", "code-wrap");
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      var btn = el("button", "copy-btn", "copy");
+      btn.type = "button";
+      btn.setAttribute("aria-label", "Copy code");
+      btn.addEventListener("click", function () {
+        var text = pre.innerText || pre.textContent || "";
+        function ok() {
+          btn.textContent = "copied";
+          btn.classList.add("ok");
+          setTimeout(function () { btn.textContent = "copy"; btn.classList.remove("ok"); }, 1400);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok).catch(function () {
+            fallbackCopy(text, ok);
+          });
+        } else {
+          fallbackCopy(text, ok);
+        }
+      });
+      wrap.appendChild(btn);
+    });
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- sticky TOC for long posts ---------- */
+  function initToc() {
+    var prose = document.querySelector(".post .prose");
+    if (!prose) return;
+    var heads = prose.querySelectorAll("h2");
+    if (heads.length < 3) return;
+    var nav = el("nav", "post-toc");
+    nav.setAttribute("aria-label", "On this page");
+    nav.appendChild(el("div", "post-toc-h", "on this page"));
+    var list = el("ol", "post-toc-list");
+    heads.forEach(function (h, i) {
+      if (!h.id) {
+        var id = (h.textContent || "section-" + i).toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+        h.id = id || ("section-" + i);
+      }
+      var li = el("li");
+      var a = el("a", "", h.textContent.replace(/^#+\s*/, ""));
+      a.href = "#" + h.id;
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    nav.appendChild(list);
+    var head = document.querySelector(".post-head");
+    if (head && head.parentNode) head.parentNode.insertBefore(nav, head.nextSibling);
+  }
+
+  /* ---------- glow intensity toggle ---------- */
+  function initThemeToggle() {
+    var KEY = "k3_glow";
+    var btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    function apply(mode) {
+      document.documentElement.setAttribute("data-glow", mode);
+      btn.textContent = mode === "low" ? "glow: low" : "glow: full";
+      btn.setAttribute("aria-pressed", mode === "low" ? "true" : "false");
+      try { localStorage.setItem(KEY, mode); } catch (e) {}
+    }
+    var saved = "full";
+    try { saved = localStorage.getItem(KEY) || "full"; } catch (e) {}
+    apply(saved === "low" ? "low" : "full");
+    btn.addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-glow") || "full";
+      apply(cur === "full" ? "low" : "full");
+    });
+  }
+
+  /* ---------- deep-link CVE chips in posts to intel ---------- */
+  function initCveLinks() {
+    var prose = document.querySelector(".post .prose");
+    if (!prose) return;
+    var re = /\b(CVE-\d{4}-\d{4,})\b/g;
+    var walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      if (!re.test(node.nodeValue || "")) return;
+      re.lastIndex = 0;
+      var parent = node.parentNode;
+      if (!parent || parent.closest("a, code, pre")) return;
+      var frag = document.createDocumentFragment();
+      var text = node.nodeValue;
+      var last = 0, m;
+      while ((m = re.exec(text))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var a = el("a", "cve-inline", m[1]);
+        a.href = (window.SITE && window.SITE.base || "") + "/intel/exploits/?q=" + encodeURIComponent(m[1]);
+        a.title = "Open in exploit bank";
+        frag.appendChild(a);
+        last = m.index + m[0].length;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      parent.replaceChild(frag, node);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    initBlog(); initRepos(); initFeatured(); initStats(); initTyping(); initProgress(); initReveal();
+    initBlog(); initRepos(); initFeatured(); initStats(); initTyping();
+    initProgress(); initReveal(); initCopyCode(); initToc();
+    initThemeToggle(); initCveLinks();
   });
 })();
