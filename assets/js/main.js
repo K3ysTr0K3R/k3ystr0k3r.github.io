@@ -360,7 +360,10 @@
   /* ---------- accent colour cycler ---------- */
   function initThemePicker() {
     var KEY = "k3_theme";
-    var THEMES = ["green", "purple", "orange", "cyan", "pink", "red"];
+    var THEMES = [
+      "green", "purple", "orange", "cyan", "pink", "red",
+      "blue", "teal", "yellow", "lime", "magenta", "white"
+    ];
     var btn = document.getElementById("theme-picker");
     if (!btn) return;
 

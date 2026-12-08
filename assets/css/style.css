@@ -851,16 +851,79 @@ html[data-theme="red"] {
   --glow-strong: rgba(255, 77, 77, .28);
   --orb: rgba(255, 77, 77, .55);
 }
+html[data-theme="blue"] {
+  --green: #4d9dff;
+  --green-dim: #2b6fd1;
+  --green-faint: rgba(77, 157, 255, .08);
+  --glow: rgba(77, 157, 255, .14);
+  --glow-strong: rgba(77, 157, 255, .28);
+  --orb: rgba(77, 157, 255, .55);
+}
+html[data-theme="teal"] {
+  --green: #2fe6c8;
+  --green-dim: #1ba892;
+  --green-faint: rgba(47, 230, 200, .08);
+  --glow: rgba(47, 230, 200, .14);
+  --glow-strong: rgba(47, 230, 200, .28);
+  --orb: rgba(47, 230, 200, .55);
+}
+html[data-theme="yellow"] {
+  --green: #ffd93c;
+  --green-dim: #c9a71a;
+  --green-faint: rgba(255, 217, 60, .08);
+  --glow: rgba(255, 217, 60, .14);
+  --glow-strong: rgba(255, 217, 60, .28);
+  --orb: rgba(255, 217, 60, .55);
+}
+html[data-theme="lime"] {
+  --green: #b6ff3c;
+  --green-dim: #8bc91a;
+  --green-faint: rgba(182, 255, 60, .08);
+  --glow: rgba(182, 255, 60, .14);
+  --glow-strong: rgba(182, 255, 60, .28);
+  --orb: rgba(182, 255, 60, .55);
+}
+html[data-theme="magenta"] {
+  --green: #ff3cf0;
+  --green-dim: #cc1fc1;
+  --green-faint: rgba(255, 60, 240, .08);
+  --glow: rgba(255, 60, 240, .14);
+  --glow-strong: rgba(255, 60, 240, .28);
+  --orb: rgba(255, 60, 240, .55);
+}
+html[data-theme="white"] {
+  --green: #e8e8e8;
+  --green-dim: #9a9a9a;
+  --green-faint: rgba(232, 232, 232, .08);
+  --glow: rgba(232, 232, 232, .14);
+  --glow-strong: rgba(232, 232, 232, .28);
+  --orb: rgba(232, 232, 232, .55);
+}
 
 /* ============================================================
    Post layout + left-hand sticky TOC
    ============================================================ */
+
+/* The article is kept at its original 860px reading width on every screen.
+   .narrow in post.html already does this; this is a belt-and-braces backup
+   in case .narrow is ever removed. */
+.post {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 48px;
+  padding-bottom: 72px;
+}
+
 .post-layout {
   display: block;
 }
+
+/* hidden by default; JS reveals only when there are >=3 headings */
 .post-toc {
   display: none;
 }
+
 .post-toc-h {
   color: var(--green-dim);
   font-size: .72rem;
@@ -896,37 +959,8 @@ html[data-theme="red"] {
   background: var(--green-faint);
 }
 
-/* desktop: fixed rail outside the centered content column */
-@media (min-width: 1100px) {
-  .post-toc {
-    display: block;
-    position: fixed;
-    top: 96px;
-    left: 24px;
-    width: 220px;
-    max-height: calc(100vh - 120px);
-    overflow-y: auto;
-    padding-right: 8px;
-    z-index: 40;
-    scrollbar-width: thin;
-  }
-  .post-toc::-webkit-scrollbar { width: 4px; }
-  .post-toc::-webkit-scrollbar-thumb { background: var(--green-dim); }
-
-  .post {
-    max-width: 860px;
-    margin: 0 auto;
-  }
-
-  @media (min-width: 1400px) {
-    .post-toc {
-      left: calc((100vw - 1240px) / 2 - 220px - 32px);
-    }
-  }
-}
-
-/* mobile/tablet: fall back to an inline block above the prose */
-@media (max-width: 1099px) {
+/* Tablet / mobile (below 1320px): inline chip list above the prose */
+@media (max-width: 1319px) {
   .post-toc:not([hidden]) {
     display: block;
     position: static;
@@ -947,11 +981,39 @@ html[data-theme="red"] {
     border: 1px solid var(--green-dim);
     padding: 4px 10px;
     font-size: .78rem;
+    margin-left: 0;
+    border-left-width: 1px;
+  }
+  .post-toc-list a:hover {
+    border-color: var(--green);
+    border-left-color: var(--green);
   }
   .post-toc-list a.on {
     background: var(--green);
     color: #000;
     border-color: var(--green);
+  }
+}
+
+/* Desktop (1320px+): fixed rail to the left of the centered 860px column.
+   The calc places it exactly 20px to the left of the article's left edge. */
+@media (min-width: 1320px) {
+  .post-toc:not([hidden]) {
+    display: block;
+    position: fixed;
+    top: 96px;
+    left: calc((100vw - 860px) / 2 - 220px);
+    width: 200px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding-right: 8px;
+    z-index: 40;
+    scrollbar-width: thin;
+  }
+  .post-toc::-webkit-scrollbar { width: 4px; }
+  .post-toc::-webkit-scrollbar-thumb {
+    background: var(--green-dim);
+    border-radius: 2px;
   }
 }
 
