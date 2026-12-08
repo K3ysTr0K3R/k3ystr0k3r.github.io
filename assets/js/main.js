@@ -284,16 +284,19 @@
     document.body.removeChild(ta);
   }
 
-  /* ---------- sticky TOC for long posts ---------- */
+  /* ---------- left-hand sticky TOC for long posts ---------- */
   function initToc() {
     var prose = document.querySelector(".post .prose");
-    if (!prose) return;
+    var aside = document.getElementById("post-toc");
+    if (!prose || !aside) return;
     var heads = prose.querySelectorAll("h2");
     if (heads.length < 3) return;
-    var nav = el("nav", "post-toc");
-    nav.setAttribute("aria-label", "On this page");
-    nav.appendChild(el("div", "post-toc-h", "on this page"));
+
+    aside.textContent = "";
+    aside.appendChild(el("div", "post-toc-h", "on this page"));
     var list = el("ol", "post-toc-list");
+    var anchors = [];
+
     heads.forEach(function (h, i) {
       if (!h.id) {
         var id = (h.textContent || "section-" + i).toLowerCase()
@@ -305,10 +308,33 @@
       a.href = "#" + h.id;
       li.appendChild(a);
       list.appendChild(li);
+      anchors.push({ a: a, h: h });
     });
-    nav.appendChild(list);
-    var head = document.querySelector(".post-head");
-    if (head && head.parentNode) head.parentNode.insertBefore(nav, head.nextSibling);
+
+    aside.appendChild(list);
+    aside.hidden = false;
+    document.documentElement.classList.add("has-toc");
+
+    // scroll-spy: highlight the section currently in view
+    var current = null;
+    function update() {
+      var active = anchors[0];
+      for (var i = 0; i < anchors.length; i++) {
+        if (anchors[i].h.getBoundingClientRect().top <= 120) active = anchors[i];
+        else break;
+      }
+      if (active === current) return;
+      if (current) current.a.classList.remove("on");
+      active.a.classList.add("on");
+      current = active;
+    }
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { update(); ticking = false; });
+    }, { passive: true });
+    update();
   }
 
   /* ---------- glow intensity toggle ---------- */
@@ -328,6 +354,33 @@
     btn.addEventListener("click", function () {
       var cur = document.documentElement.getAttribute("data-glow") || "full";
       apply(cur === "full" ? "low" : "full");
+    });
+  }
+
+  /* ---------- accent colour cycler ---------- */
+  function initThemePicker() {
+    var KEY = "k3_theme";
+    var THEMES = ["green", "purple", "orange", "cyan", "pink", "red"];
+    var btn = document.getElementById("theme-picker");
+    if (!btn) return;
+
+    function apply(theme) {
+      if (THEMES.indexOf(theme) < 0) theme = "green";
+      if (theme === "green") document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", theme);
+      btn.textContent = "colour: " + theme;
+      btn.setAttribute("aria-label", "Accent colour: " + theme + " (click to cycle)");
+      try { localStorage.setItem(KEY, theme); } catch (e) {}
+    }
+
+    var saved = "green";
+    try { saved = localStorage.getItem(KEY) || "green"; } catch (e) {}
+    apply(saved);
+
+    btn.addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme") || "green";
+      var i = THEMES.indexOf(cur);
+      apply(THEMES[(i + 1) % THEMES.length]);
     });
   }
 
@@ -363,6 +416,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     initBlog(); initRepos(); initFeatured(); initStats(); initTyping();
     initProgress(); initReveal(); initCopyCode(); initToc();
-    initThemeToggle(); initCveLinks();
+    initThemeToggle(); initThemePicker(); initCveLinks();
   });
 })();
