@@ -2,7 +2,6 @@
 title: "Python for Ethical Hackers: The Complete Coding Tutorial"
 tags: ["python","hackers","coding","learn","ethical-hacking"]
 ---
-# Python for Ethical Hackers: The Complete Coding Tutorial
 ### From Your First Python Script to Building Your Own Security Tools
 
 Python is one of the languages I recommend learning when getting into cybersecurity. You can use it to automate tasks, inspect files, analyse network traffic, communicate with remote services, parse logs, build scanners and write your own security tools. But before writing tools, you need to understand the language. Knowing how to run a port scanner is one thing. Knowing how to write one, understand what every line does, identify bugs and change the code to suit your needs is another. That's what we're going to cover here.
